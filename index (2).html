@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mushaf Kata — Al-Qur’an Digital dengan Analisis Tata Bahasa</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="color">
+  <header>
+    <h1>Mushaf Kata</h1>
+    <p>Baca Al-Qur’an kata demi kata. Ketuk sebuah kata untuk melihat akar, bentuk dasar, kelas kata, dan tata bahasanya.</p>
+  </header>
+
+  <div class="bar">
+    <div class="tabs" id="tabs" role="group" aria-label="Pilih surah"></div>
+    <input class="q" id="q" type="search" placeholder="Cari akar (ح م د), arti, atau transliterasi" aria-label="Cari kata">
+    <div class="opts">
+      <label><input type="checkbox" id="oT" checked> Transliterasi</label>
+      <label><input type="checkbox" id="oM" checked> Arti</label>
+      <label><input type="checkbox" id="oC" checked> Warna kelas kata</label>
+    </div>
+  </div>
+
+  <main>
+    <section id="view" aria-live="polite"></section>
+    <aside id="det">
+      <p class="empty">Pilih satu kata untuk melihat analisisnya.</p>
+    </aside>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
