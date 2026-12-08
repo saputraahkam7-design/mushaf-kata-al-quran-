@@ -9,13 +9,14 @@
   const toAr = x => Array.from(String(x||"")).map(c=>BW[c]||c).join("");
   const esc = x => String(x ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const strip = x => String(x||"").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[أإآٱ]/g,"ا");
-  const LATIN = {
+ 
+const LATIN = {
   "'":"ʾ", "|":"ā", ">":"ʾ", "&":"ʾ", "<":"ʾ", "}":"ʾ",
   "A":"ā", "`":"ā",
-  "b":"b", "p":"h", "t":"t", "v":"th",
+  "b":"b", "p":"h", "t":"t", "v":"ṡ",
   "j":"j", "H":"ḥ", "x":"kh", "d":"d",
-  "*":"dh", "r":"r", "z":"z", "s":"s",
-  "$":"sh", "S":"ṣ", "D":"ḍ", "T":"ṭ",
+  "*":"ż", "r":"r", "z":"z", "s":"s",
+  "$":"sy", "S":"ṣ", "D":"ḍ", "T":"ṭ",
   "Z":"ẓ", "E":"ʿ", "g":"gh", "f":"f",
   "q":"q", "k":"k", "l":"l", "m":"m",
   "n":"n", "h":"h", "w":"w", "Y":"ā",
@@ -25,6 +26,26 @@
 };
 
 function toLatin(text) {
+  let s = String(text || "");
+
+  // Bentuk khusus nama Allah
+  s = s.replace(/^\{ll~ah/, "Allāh");
+
+  // Artikel alif-lam pada huruf syamsiah
+  s = s.replace(/\{l([tdv*rzs\$SDTZln])~?/g, (_, c) => {
+    const huruf = LATIN[c] || c;
+    return "a" + huruf + "-" + huruf;
+  });
+
+  // Artikel alif-lam pada huruf qamariah
+  s = s.replace(/\{l/g, "al-");
+
+  return Array.from(s)
+    .map(c => LATIN[c] ?? c)
+    .join("")
+    .replace(/aā/g, "ā");
+}
+
   return Array.from(String(text || ""))
     .map(c => LATIN[c] ?? c)
     .join("")
