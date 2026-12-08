@@ -7,7 +7,7 @@
   const POS = { N:"Nomina", ADJ:"Adjektiva", PN:"Nama diri", PRON:"Pronomina", V:"Verba", P:"Preposisi", CONJ:"Konjungsi", REL:"Pronomina relatif", NEG:"Negasi", DET:"Artikel definit", ACC:"Akusatif", INTG:"Interogatif", DEM:"Demonstrativa", RES:"Partikel pembatas", T:"Waktu", EXP:"Partikel pengecualian", LOC:"Keterangan tempat" };
  const toAr = {"'":"ء","|":"آ",">":"أ","&":"ؤ","<":"إ","}":"ئ","A":"ا","`":"ٰ","b":"ب","p":"ة","t":"ت","v":"ث","j":"ج","H":"ح","x":"خ","d":"د","*":"ذ","r":"ر","z":"ز","s":"س","$":"ش","S":"ص","D":"ض","T":"ط","Z":"ظ","E":"ع","g":"غ","f":"ف","q":"ق","k":"ك","l":"ل","m":"م","n":"ن","h":"ه","w":"و","Y":"ى","y":"ي","a":"َ","u":"ُ","i":"ِ","F":"ً","N":"ٌ","K":"ٍ","~":"ّ","o":"ْ","^":"ٓ","#":"ٔ","_":"ـ","{":"ٱ"};
   const esc = x => String(x ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const BW = { = x => Array.from(String(x||"")).map(c=>BW[c]||c).join("");
+ const BW = {"'":"ء","|":"آ",">":"أ","&":"ؤ","<":"إ","}":"ئ","A":"ا","`":"ٰ","b":"ب","p":"ة","t":"ت","v":"ث","j":"ج","H":"ح","x":"خ","d":"د","*":"ذ","r":"ر","z":"ز","s":"س","$":"ش","S":"ص","D":"ض","T":"ط","Z":"ظ","E":"ع","g":"غ","f":"ف","q":"ق","k":"ك","l":"ل","m":"م","n":"ن","h":"ه","w":"و","Y":"ى","y":"ي","a":"َ","u":"ُ","i":"ِ","F":"ً","N":"ٌ","K":"ٍ","~":"ّ","o":"ْ","^":"ٓ","#":"ٔ","_":"ـ","{":"ٱ"};
   const strip = x => String(x||"").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[أإآٱ]/g,"ا");
   let corpus=[], bySurah=new Map(), surahs=[], current=1, selected=null, allIndex=[];
   function feature(text,key){const m=text.match(new RegExp("(?:^|\\|)"+key+":([^|]+)"));return m?m[1]:"";}
