@@ -25,6 +25,7 @@ const LATIN = {
   "~":"", "o":"", "^":"", "#":""
 };
 
+
 function toLatin(text) {
   let s = String(text || "");
 
@@ -40,11 +41,20 @@ function toLatin(text) {
   // Artikel alif-lam pada huruf qamariah
   s = s.replace(/\{l/g, "al-");
 
-  return Array.from(s)
+  // Ubah kode Buckwalter menjadi transliterasi Latin
+  let result = Array.from(s)
     .map(c => LATIN[c] ?? c)
-    .join("")
-    .replace(/aā/g, "ā");
+    .join("");
+
+  // Perbaikan vokal panjang
+  result = result.replace(/iy/g, "ī");
+
+  // Kapitalisasi nama Allah
+  result = result.replace(/^allāh/i, "Allāh");
+
+  return result.replace(/aā/g, "ā");
 }
+
   let corpus=[], bySurah=new Map(), surahs=[], current=1, selected=null, allIndex=[];
   function feature(text,key){const m=text.match(new RegExp("(?:^|\\|)"+key+":([^|]+)"));return m?m[1]:"";}
   function parseCorpus(text){
