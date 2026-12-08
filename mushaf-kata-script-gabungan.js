@@ -9,6 +9,27 @@
   const toAr = x => Array.from(String(x||"")).map(c=>BW[c]||c).join("");
   const esc = x => String(x ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const strip = x => String(x||"").replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[أإآٱ]/g,"ا");
+  const LATIN = {
+  "'":"ʾ", "|":"ā", ">":"ʾ", "&":"ʾ", "<":"ʾ", "}":"ʾ",
+  "A":"ā", "`":"ā",
+  "b":"b", "p":"h", "t":"t", "v":"th",
+  "j":"j", "H":"ḥ", "x":"kh", "d":"d",
+  "*":"dh", "r":"r", "z":"z", "s":"s",
+  "$":"sh", "S":"ṣ", "D":"ḍ", "T":"ṭ",
+  "Z":"ẓ", "E":"ʿ", "g":"gh", "f":"f",
+  "q":"q", "k":"k", "l":"l", "m":"m",
+  "n":"n", "h":"h", "w":"w", "Y":"ā",
+  "y":"y", "a":"a", "u":"u", "i":"i",
+  "F":"an", "N":"un", "K":"in",
+  "~":"", "o":"", "^":"", "#":""
+};
+
+function toLatin(text) {
+  return Array.from(String(text || ""))
+    .map(c => LATIN[c] ?? c)
+    .join("")
+    .replace(/aā/g, "ā");
+}
   let corpus=[], bySurah=new Map(), surahs=[], current=1, selected=null, allIndex=[];
   function feature(text,key){const m=text.match(new RegExp("(?:^|\\|)"+key+":([^|]+)"));return m?m[1]:"";}
   function parseCorpus(text){
