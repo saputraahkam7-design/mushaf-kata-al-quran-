@@ -45,12 +45,6 @@ function toLatin(text) {
     .join("")
     .replace(/aā/g, "ā");
 }
-
-  return Array.from(String(text || ""))
-    .map(c => LATIN[c] ?? c)
-    .join("")
-    .replace(/aā/g, "ā");
-}
   let corpus=[], bySurah=new Map(), surahs=[], current=1, selected=null, allIndex=[];
   function feature(text,key){const m=text.match(new RegExp("(?:^|\\|)"+key+":([^|]+)"));return m?m[1]:"";}
   function parseCorpus(text){
