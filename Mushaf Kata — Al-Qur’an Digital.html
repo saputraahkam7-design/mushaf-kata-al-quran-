@@ -1,0 +1,163 @@
+SS<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mushaf Kata — Al-Qur’an Digital dengan Analisis Tata Bahasa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#EDF1F0;--surf:#FFFFFF;--ink:#13262B;--mut:#5A6E72;--line:#CBD6D6;--acc:#0B6E6E;--brass:#A8782A;--hl:#FBEFC9;
+--N:#2A6FB5;--ADJ:#13827F;--PN:#6B4FB3;--PRON:#9A4A9E;--V:#2E8B4E;--P:#B5562A;--CONJ:#7D7A1F;--REL:#B03C6B;--NEG:#B02A2A;
+--ar:"Amiri Quran","Scheherazade New","Traditional Arabic",serif;--ui:"Instrument Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0D191C;--surf:#14262A;--ink:#E6EEEE;--mut:#94A9AC;--line:#274045;--acc:#4FC2BD;--brass:#D9A84E;--hl:#3A3220;
+--N:#6FA8E6;--ADJ:#4FC2BD;--PN:#A592E8;--PRON:#D58BD9;--V:#6FD08A;--P:#E58F61;--CONJ:#CFCB5E;--REL:#E57BA6;--NEG:#EE7C7C}}
+:root[data-theme="dark"]{--bg:#0D191C;--surf:#14262A;--ink:#E6EEEE;--mut:#94A9AC;--line:#274045;--acc:#4FC2BD;--brass:#D9A84E;--hl:#3A3220;
+--N:#6FA8E6;--ADJ:#4FC2BD;--PN:#A592E8;--PRON:#D58BD9;--V:#6FD08A;--P:#E58F61;--CONJ:#CFCB5E;--REL:#E57BA6;--NEG:#EE7C7C}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--ui)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+header{padding:28px 20px 12px;max-width:1100px;margin:0 auto}
+h1{margin:0;font-size:1.5rem;font-weight:600;letter-spacing:-.01em}
+header p{margin:4px 0 0;color:var(--mut);max-width:60ch}
+.bar{max-width:1100px;margin:0 auto;padding:8px 20px;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.tabs{display:flex;gap:6px}
+.tab{border:1px solid var(--line);background:var(--surf);border-radius:999px;padding:6px 14px}
+.tab[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.q{flex:1 1 240px;min-width:200px;border:1px solid var(--line);background:var(--surf);border-radius:8px;padding:8px 12px}
+.opts{display:flex;gap:14px;color:var(--mut);font-size:.9rem;flex-wrap:wrap}
+.opts label{display:flex;gap:6px;align-items:center;cursor:pointer}
+main{max-width:1100px;margin:0 auto;padding:8px 20px 40px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;align-items:start}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.82rem;color:var(--mut);margin-bottom:14px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;background:var(--c)}
+.sname{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-bottom:2px solid var(--brass);padding-bottom:8px;margin-bottom:6px}
+.sname b{font-size:1.1rem}.sname span{color:var(--mut);font-size:.9rem}
+.sname .ar{font:2rem/1.4 var(--ar);color:var(--ink)}
+.ayah{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:18px 0;border-bottom:1px solid var(--line)}
+.no{width:30px;height:30px;border:1px solid var(--brass);border-radius:50%;display:grid;place-items:center;font-size:.8rem;color:var(--brass);margin-top:8px}
+.words{display:flex;flex-wrap:wrap;gap:6px 14px;direction:rtl;justify-content:flex-start}
+.w{direction:ltr;display:flex;flex-direction:column;align-items:center;gap:1px;background:none;border:0;border-bottom:3px solid var(--line);border-radius:6px 6px 0 0;padding:4px 8px 6px;min-width:56px}
+.w:hover{background:var(--surf)}
+.w[aria-pressed="true"],.w.hit{background:var(--hl)}
+.w .a{font:2.1rem/1.7 var(--ar);direction:rtl}
+.w .t{font-size:.8rem;color:var(--mut);font-style:italic}
+.w .m{font-size:.82rem;max-width:11ch;text-align:center;line-height:1.25}
+body.color .w{border-bottom-color:var(--c)}
+body.no-t .w .t{display:none}body.no-m .w .m{display:none}
+.tr{grid-column:2;margin:6px 0 0;color:var(--mut)}
+aside{position:sticky;top:12px;background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:18px}
+aside .big{font:3rem/1.6 var(--ar);text-align:center;direction:rtl}
+aside h2{font-size:1rem;margin:0 0 8px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;margin:10px 0;font-size:.92rem}
+dt{color:var(--mut)}dd{margin:0}dd.ar{font:1.4rem/1.4 var(--ar);direction:rtl;text-align:left}
+.badge{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--c);color:var(--bg);font-size:.8rem;font-weight:600}
+.occ{margin:10px 0 0;padding:10px 0 0;border-top:1px solid var(--line);font-size:.9rem}
+.occ button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;background:none;border:0;padding:5px 4px;border-radius:6px;text-align:left}
+.occ button:hover{background:var(--hl)}
+.occ .ar{font:1.4rem/1.4 var(--ar)}
+.empty{color:var(--mut)}
+.res{padding:10px 0;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
+.res .ar{font:1.8rem/1.5 var(--ar);min-width:90px;text-align:right}
+.res small{color:var(--mut)}
+@media (max-width:820px){
+ main{grid-template-columns:1fr}
+ aside{position:fixed;left:0;right:0;bottom:0;border-radius:14px 14px 0 0;max-height:46vh;overflow:auto;z-index:5;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+ main{padding-bottom:50vh}
+}
+</style>
+</head>
+<body class="color">
+<header>
+ <h1>Mushaf Kata</h1>
+ <p>Baca Al-Qur’an kata demi kata. Ketuk sebuah kata untuk melihat akar, bentuk dasar, kelas kata, dan tata bahasanya.</p>
+</header>
+<div class="bar">
+ <div class="tabs" id="tabs" role="group" aria-label="Pilih surah"></div>
+ <input class="q" id="q" type="search" placeholder="Cari akar (ح م د), arti, atau transliterasi" aria-label="Cari kata">
+ <div class="opts">
+  <label><input type="checkbox" id="oT" checked> Transliterasi</label>
+  <label><input type="checkbox" id="oM" checked> Arti</label>
+  <label><input type="checkbox" id="oC" checked> Warna kelas kata</label>
+ </div>
+</div>
+<main>
+ <section id="view" aria-live="polite"></section>
+ <aside id="det"><p class="empty">Pilih satu kata untuk melihat analisisnya.</p></aside>
+</main>
+<script>
+const POS={N:"Nomina",ADJ:"Adjektiva",PN:"Nama diri",PRON:"Pronomina",V:"Verba",P:"Preposisi",CONJ:"Konjungsi",REL:"Pronomina relatif",NEG:"Negasi"};
+// Kata: ar|translit|arti|kelas|akar|bentuk dasar|tata bahasa ; kata dipisah "/"
+const S=[
+{n:1,name:"Al-Fātiḥah",ar:"ٱلْفَاتِحَة",arti:"Pembukaan",v:[
+["Dengan nama Allah Yang Maha Pengasih, Maha Penyayang.","بِسْمِ|bismi|dengan nama|N|س م و|ٱسْم|awalan bi- (preposisi) + nomina, genitif/ٱللَّهِ|allāhi|Allah|PN|أ ل ه|ٱللَّه|nama diri, genitif (muḍāf ilaih)/ٱلرَّحْمَٰنِ|ar-raḥmāni|Yang Maha Pengasih|ADJ|ر ح م|رَحْمَٰن|sifat, maskulin tunggal, genitif/ٱلرَّحِيمِ|ar-raḥīmi|Yang Maha Penyayang|ADJ|ر ح م|رَحِيم|sifat, maskulin tunggal, genitif"],
+["Segala puji bagi Allah, Tuhan seluruh alam,","ٱلْحَمْدُ|al-ḥamdu|segala puji|N|ح م د|حَمْد|nomina (maṣdar), nominatif, subjek/لِلَّهِ|lillāhi|bagi Allah|PN|أ ل ه|ٱللَّه|awalan li- (preposisi) + nama diri, genitif/رَبِّ|rabbi|Tuhan|N|ر ب ب|رَبّ|nomina, genitif (muḍāf)/ٱلْعَٰلَمِينَ|al-ʿālamīna|seluruh alam|N|ع ل م|عَالَم|nomina jamak maskulin, genitif"],
+["Yang Maha Pengasih, Maha Penyayang,","ٱلرَّحْمَٰنِ|ar-raḥmāni|Yang Maha Pengasih|ADJ|ر ح م|رَحْمَٰن|sifat, genitif/ٱلرَّحِيمِ|ar-raḥīmi|Yang Maha Penyayang|ADJ|ر ح م|رَحِيم|sifat, genitif"],
+["Pemilik hari pembalasan.","مَٰلِكِ|māliki|Pemilik|N|م ل ك|مَالِك|partisip aktif, genitif (muḍāf)/يَوْمِ|yawmi|hari|N|ي و م|يَوْم|nomina, genitif (muḍāf)/ٱلدِّينِ|ad-dīni|pembalasan|N|د ي ن|دِين|nomina, genitif (muḍāf ilaih)"],
+["Hanya kepada Engkaulah kami menyembah dan hanya kepada Engkaulah kami mohon pertolongan.","إِيَّاكَ|iyyāka|hanya kepada-Mu|PRON|—|إِيَّا|pronomina akusatif, didahulukan (pembatasan)/نَعْبُدُ|naʿbudu|kami menyembah|V|ع ب د|عَبَدَ|verba imperfek, bentuk I, orang 1 jamak, indikatif/وَإِيَّاكَ|wa-iyyāka|dan hanya kepada-Mu|PRON|—|إِيَّا|konjungsi wa- + pronomina akusatif/نَسْتَعِينُ|nastaʿīnu|kami memohon pertolongan|V|ع و ن|ٱسْتَعَانَ|verba imperfek, bentuk X, orang 1 jamak, indikatif"],
+["Tunjukilah kami jalan yang lurus,","ٱهْدِنَا|ihdinā|tunjukilah kami|V|ه د ي|هَدَىٰ|verba perintah, bentuk I + suffiks -nā (objek 1)/ٱلصِّرَٰطَ|aṣ-ṣirāṭa|jalan|N|ص ر ط|صِرَاط|nomina, akusatif (objek)/ٱلْمُسْتَقِيمَ|al-mustaqīma|yang lurus|ADJ|ق و م|مُسْتَقِيم|partisip aktif bentuk X, akusatif, sifat"],
+["(yaitu) jalan orang-orang yang telah Engkau beri nikmat kepadanya; bukan (jalan) mereka yang dimurkai, dan bukan (pula jalan) mereka yang sesat.","صِرَٰطَ|ṣirāṭa|jalan|N|ص ر ط|صِرَاط|nomina, akusatif (badal)/ٱلَّذِينَ|alladhīna|orang-orang yang|REL|—|ٱلَّذِي|pronomina relatif jamak maskulin, genitif/أَنْعَمْتَ|anʿamta|Engkau beri nikmat|V|ن ع م|أَنْعَمَ|verba perfek, bentuk IV, orang 2 maskulin tunggal/عَلَيْهِمْ|ʿalayhim|atas mereka|P|—|عَلَىٰ|preposisi + pronomina orang 3 jamak maskulin/غَيْرِ|ghayri|bukan|N|غ ي ر|غَيْر|nomina, genitif (badal)/ٱلْمَغْضُوبِ|al-maghḍūbi|yang dimurkai|N|غ ض ب|مَغْضُوب|partisip pasif, genitif/عَلَيْهِمْ|ʿalayhim|atas mereka|P|—|عَلَىٰ|preposisi + pronomina orang 3 jamak maskulin/وَلَا|wa-lā|dan bukan|NEG|—|لَا|konjungsi wa- + partikel negasi/ٱلضَّآلِّينَ|aḍ-ḍāllīna|mereka yang sesat|N|ض ل ل|ضَالّ|partisip aktif jamak maskulin, genitif"]]},
+{n:112,name:"Al-Ikhlāṣ",ar:"ٱلْإِخْلَاص",arti:"Memurnikan Keesaan",v:[
+["Katakanlah (Muhammad), “Dialah Allah, Yang Maha Esa.","قُلْ|qul|katakanlah|V|ق و ل|قَالَ|verba perintah, bentuk I, orang 2 maskulin tunggal/هُوَ|huwa|Dia|PRON|—|هُوَ|pronomina orang 3 maskulin tunggal, nominatif/ٱللَّهُ|allāhu|Allah|PN|أ ل ه|ٱللَّه|nama diri, nominatif/أَحَدٌ|aḥadun|Yang Maha Esa|N|أ ح د|أَحَد|nomina, nominatif tak tentu (khabar)"],
+["Allah tempat meminta segala sesuatu.","ٱللَّهُ|allāhu|Allah|PN|أ ل ه|ٱللَّه|nama diri, nominatif (mubtada’)/ٱلصَّمَدُ|aṣ-ṣamadu|tempat bergantung|N|ص م د|صَمَد|nomina, nominatif (khabar)"],
+["(Dia) tidak beranak dan tidak pula diperanakkan.","لَمْ|lam|tidak|NEG|—|لَمْ|partikel negasi, menjuzimkan verba imperfek/يَلِدْ|yalid|Dia beranak|V|و ل د|وَلَدَ|verba imperfek, bentuk I, orang 3 maskulin tunggal, juzim/وَلَمْ|wa-lam|dan tidak|NEG|—|لَمْ|konjungsi wa- + partikel negasi/يُولَدْ|yūlad|diperanakkan|V|و ل د|وَلَدَ|verba imperfek pasif, orang 3 maskulin tunggal, juzim"],
+["Dan tidak ada sesuatu yang setara dengan Dia.","وَلَمْ|wa-lam|dan tidak|NEG|—|لَمْ|konjungsi wa- + partikel negasi/يَكُن|yakun|ada|V|ك و ن|كَانَ|verba imperfek, bentuk I, orang 3 maskulin tunggal, juzim/لَّهُۥ|lahu|baginya|P|—|لِ|preposisi li- + pronomina orang 3 maskulin tunggal/كُفُوًا|kufuwan|yang setara|N|ك ف أ|كُفُو|nomina, akusatif tak tentu (khabar kāna)/أَحَدٌۢ|aḥadun|sesuatu pun|N|أ ح د|أَحَد|nomina, nominatif tak tentu (isim kāna)"]]}
+];
+// Bangun indeks kata
+const F=[];
+S.forEach((s,si)=>s.v.forEach((v,vi)=>{v.words=v[1].split("/").map((x,wi)=>{const p=x.split("|");const o={si,vi,wi,ar:p[0],tl:p[1],m:p[2],pos:p[3],root:p[4],lem:p[5],g:p[6]};F.push(o);return o})}));
+const $=id=>document.getElementById(id);
+const norm=s=>s.replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/\s+/g,"");
+const latin=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[ʿʾ’'\-]/g,"").toLowerCase();
+let cur=0,sel=null;
+function tabs(){ $("tabs").innerHTML=S.map((s,i)=>`<button class="tab" data-s="${i}" aria-pressed="${i===cur}">${s.n}. ${s.name}</button>`).join("") }
+function legend(){ return `<div class="legend">${Object.keys(POS).map(k=>`<span><i style="--c:var(--${k})"></i>${POS[k]}</span>`).join("")}</div>` }
+function wordBtn(w){
+ const on=sel&&sel.si===w.si&&sel.vi===w.vi&&sel.wi===w.wi;
+ return `<button class="w" style="--c:var(--${w.pos})" aria-pressed="${on}" data-k="${w.si}.${w.vi}.${w.wi}"><span class="a" lang="ar">${w.ar}</span><span class="t">${w.tl}</span><span class="m">${w.m}</span></button>`;
+}
+function surah(){
+ const s=S[cur];
+ $("view").innerHTML=legend()+`<div class="sname"><div><b>${s.n}. ${s.name}</b><br><span>${s.arti} · ${s.v.length} ayat</span></div><span class="ar" lang="ar">${s.ar}</span></div>`+
+ s.v.map((v,i)=>`<article class="ayah" id="v${i}"><div class="no">${i+1}</div><div class="words" dir="rtl">${v.words.map(wordBtn).join("")}</div><p class="tr">${v[0]}</p></article>`).join("");
+}
+function detail(){
+ if(!sel){$("det").innerHTML='<p class="empty">Pilih satu kata untuk melihat analisisnya.</p>';return}
+ const w=S[sel.si].v[sel.vi].words[sel.wi];
+ const same=w.root!=="—"?F.filter(x=>x.root===w.root):F.filter(x=>x.lem===w.lem);
+ const key=w.root!=="—"?"akar":"bentuk dasar";
+ $("det").innerHTML=`<div class="big" lang="ar">${w.ar}</div>
+ <dl><dt>Transliterasi</dt><dd>${w.tl}</dd><dt>Arti</dt><dd>${w.m}</dd>
+ <dt>Kelas kata</dt><dd><span class="badge" style="--c:var(--${w.pos})">${POS[w.pos]}</span></dd>
+ <dt>Akar</dt><dd class="ar" lang="ar">${w.root}</dd><dt>Bentuk dasar</dt><dd class="ar" lang="ar">${w.lem}</dd>
+ <dt>Tata bahasa</dt><dd>${w.g}</dd><dt>Lokasi</dt><dd>${S[w.si].n}:${w.vi+1}:${w.wi+1}</dd></dl>
+ <div class="occ"><h2>${same.length} kata dengan ${key} yang sama</h2>${same.map(x=>`<button data-k="${x.si}.${x.vi}.${x.wi}"><span class="ar" lang="ar">${x.ar}</span><span>${x.m}<br><small>${S[x.si].n}:${x.vi+1}:${x.wi+1}</small></span></button>`).join("")}</div>`;
+}
+function pick(k,scroll){
+ const [a,b,c]=k.split(".").map(Number);
+ sel={si:a,vi:b,wi:c}; if(cur!==a){cur=a;tabs()} $("q").value="";
+ surah();detail();
+ if(scroll)$("v"+b).scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});
+}
+function search(q){
+ const n=norm(q),l=latin(q.trim());
+ if(!q.trim()){surah();return}
+ const r=F.filter(w=>(n&&/[\u0600-\u06FF]/.test(q)&&(norm(w.root)===n||norm(w.root).includes(n)&&n.length>=2||norm(w.ar).includes(n)||norm(w.lem).includes(n)))||(!/[\u0600-\u06FF]/.test(q)&&(latin(w.tl).includes(l)||w.m.toLowerCase().includes(q.trim().toLowerCase()))));
+ $("view").innerHTML=`<p><b>${r.length}</b> kata ditemukan untuk “${q.replace(/</g,"&lt;")}”</p>`+(r.length?r.map(w=>`<button class="res" data-k="${w.si}.${w.vi}.${w.wi}"><span class="ar" lang="ar">${w.ar}</span><span>${w.m} <small>(${POS[w.pos]})</small><br><small>${w.tl} · akar ${w.root} · ${S[w.si].name} ${w.vi+1}</small></span></button>`).join(""):'<p class="empty">Tidak ada hasil. Coba akar kata seperti ر ح م, atau arti seperti “jalan”.</p>');
+}
+document.addEventListener("click",e=>{
+ const t=e.target.closest("[data-s],[data-k]");if(!t)return;
+ if(t.dataset.s!==undefined){cur=+t.dataset.s;sel=null;$("q").value="";tabs();surah();detail()}
+ else pick(t.dataset.k,!t.classList.contains("w"));
+});
+$("q").addEventListener("input",e=>search(e.target.value));
+$("oT").onchange=e=>document.body.classList.toggle("no-t",!e.target.checked);
+$("oM").onchange=e=>document.body.classList.toggle("no-m",!e.target.checked);
+$("oC").onchange=e=>document.body.classList.toggle("color",e.target.checked);
+tabs();surah();
+</script>
+</body>
+</html>
