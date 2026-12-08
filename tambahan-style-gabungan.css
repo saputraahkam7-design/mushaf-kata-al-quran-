@@ -1,0 +1,16 @@
+
+/* Tambahan tampilan gabungan 114 surah */
+.bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.surah-picker{display:flex;align-items:center;gap:8px;flex:0 1 330px;color:var(--mut);font-size:.9rem}
+.surah-picker select{min-width:0;flex:1;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surf);color:var(--ink);font:inherit}
+.bar .q{flex:1 1 280px}
+.tabs[hidden]{display:none!important}
+.w .t{max-width:14ch;overflow-wrap:anywhere}
+.occ-item{display:flex;align-items:center;justify-content:space-between;width:100%;gap:8px;padding:7px;border:0;border-bottom:1px solid var(--line);background:transparent;text-align:left}
+.occ-item .ar{font:1.4rem var(--ar);direction:rtl}
+.features{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:.82rem}
+.features p{overflow-wrap:anywhere;line-height:1.7}
+.res{display:flex;align-items:center;gap:14px;width:100%;padding:12px;border:0;border-bottom:1px solid var(--line);background:var(--surf);text-align:left}
+.res .ar{font:1.8rem var(--ar);direction:rtl;min-width:100px;text-align:right}
+.no-color .w{border-bottom-color:var(--line)!important}
+@media(max-width:760px){main{grid-template-columns:1fr}.bar{padding-left:14px;padding-right:14px}.surah-picker{flex-basis:100%}aside{position:static}.w{min-width:48px;padding:3px 5px}.w .a{font-size:1.8rem}}

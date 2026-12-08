@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mushaf Kata — Al-Qur’an Digital dengan Analisis Morfologi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="color">
+  <header>
+    <h1>Mushaf Kata</h1>
+    <p>Baca Al-Qur’an kata demi kata. Pilih kata untuk melihat akar, bentuk dasar, kelas kata, dan anotasi morfologinya.</p>
+  </header>
+  <div class="bar">
+    <div class="tabs" id="tabs" hidden></div>
+    <input class="q" id="q" type="search" placeholder="Cari surah, akar kata (rHm), kata Arab, atau lokasi (2:255)..." aria-label="Cari surah atau akar kata">
+  </div>
+  <main>
+    <section id="view" aria-live="polite"><p class="empty">Memuat Mushaf Kata...</p></section>
+    <aside id="det"><p class="empty">Pilih satu kata untuk melihat analisisnya.</p></aside>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
