@@ -133,13 +133,73 @@ function pick(k, scroll) {
   }
 }
 
+
 function search(q) {
-  const n = norm(q);
-  const l = latin(q.trim());
-  if (!q.trim()) {
+  const teks = q.trim();
+
+  if (!teks) {
     surah();
+    detail();
     return;
   }
+
+  // Normalisasi nama surah untuk pencarian
+  const cariLatin = latin(teks).replace(/[^a-z0-9]/g, "");
+  const cariArab = norm(teks);
+
+  // Cari berdasarkan nama, nama Arab, atau nomor surah
+  const indexSurah = S.findIndex(s => {
+    const namaLatin = latin(s.name).replace(/[^a-z0-9]/g, "");
+    const namaArab = norm(s.ar);
+
+    return (
+      (cariLatin.length >= 3 && namaLatin.includes(cariLatin)) ||
+      (cariArab.length >= 2 && namaArab.includes(cariArab)) ||
+      String(s.n) === teks
+    );
+  });
+
+  // Jika surah ditemukan, tampilkan surah tersebut
+  if (indexSurah !== -1) {
+    cur = indexSurah;
+    sel = null;
+
+    tabs();
+    surah();
+    detail();
+    return;
+  }
+
+  // Jika bukan nama surah, lanjutkan pencarian kata
+  const n = norm(teks);
+  const l = latin(teks);
+
+  const r = F.filter(
+    w =>
+      (n &&
+        /[\u0600-\u06FF]/.test(teks) &&
+        (norm(w.root) === n ||
+          (norm(w.root).includes(n) && n.length >= 2) ||
+          norm(w.ar).includes(n) ||
+          norm(w.lem).includes(n))) ||
+      (!/[\u0600-\u06FF]/.test(teks) &&
+        (latin(w.tl).includes(l) ||
+          w.m.toLowerCase().includes(teks.toLowerCase())))
+  );
+
+  $("view").innerHTML =
+    `<p><b>${r.length}</b> kata ditemukan untuk “${teks.replace(/</g, "&lt;")}”</p>` +
+    (r.length
+      ? r.map(w =>
+          `<button class="res" data-k="${w.si}.${w.vi}.${w.wi}">
+            <span class="ar" lang="ar">${w.ar}</span>
+            <span>${w.m} <small>(${POS[w.pos]})</small><br>
+            <small>${w.tl} · akar ${w.root} · ${S[w.si].name} ${w.vi + 1}</small></span>
+          </button>`
+        ).join("")
+      : '<p class="empty">Tidak ada hasil. Coba nama surah, akar kata Arab, transliterasi, atau arti kata.</p>');
+}
+
   const r = F.filter(
     w =>
       (n &&
