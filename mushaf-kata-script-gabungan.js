@@ -28,8 +28,8 @@ function toLatin(text) {
   let s = String(text || "");
 
   // Bentuk khusus nama Allah
-  s = s.replace(/^\{ll~ah/i, "Allāh");
-
+  s = s.replace(/^(?:\{ll~ah|ll~ah)/i, "Allāh");
+  
   // Artikel alif-lam pada huruf syamsiah
   s = s.replace(/\{l([tdv*rzs\$SDTZln])~?/g, (_, c) => {
     const huruf = LATIN[c] || c;
