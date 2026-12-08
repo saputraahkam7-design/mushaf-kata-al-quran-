@@ -48,7 +48,7 @@ function toLatin(text) {
   result = result.replace(/iy/g, "ī");
 
   // Kapitalisasi nama Allah setelah konversi
-  result = result.replace(/^allāh/i, "Allāh");
+ result = result.replace(/allāh/gi, "Allāh");
 
   return result.replace(/aā/g, "ā");
 }
