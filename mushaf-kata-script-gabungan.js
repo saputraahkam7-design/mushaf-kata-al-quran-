@@ -24,13 +24,11 @@ const LATIN = {
   "F":"an", "N":"un", "K":"in",
   "~":"", "o":"", "^":"", "#":""
 };
-
-
 function toLatin(text) {
   let s = String(text || "");
 
   // Bentuk khusus nama Allah
-  s = s.replace(/^\{ll~ah/, "Allāh");
+  s = s.replace(/^\{ll~ah/i, "Allāh");
 
   // Artikel alif-lam pada huruf syamsiah
   s = s.replace(/\{l([tdv*rzs\$SDTZln])~?/g, (_, c) => {
@@ -41,7 +39,7 @@ function toLatin(text) {
   // Artikel alif-lam pada huruf qamariah
   s = s.replace(/\{l/g, "al-");
 
-  // Ubah kode Buckwalter menjadi transliterasi Latin
+  // Konversi Buckwalter menjadi Latin
   let result = Array.from(s)
     .map(c => LATIN[c] ?? c)
     .join("");
@@ -49,12 +47,11 @@ function toLatin(text) {
   // Perbaikan vokal panjang
   result = result.replace(/iy/g, "ī");
 
-  // Kapitalisasi nama Allah
+  // Kapitalisasi nama Allah setelah konversi
   result = result.replace(/^allāh/i, "Allāh");
 
   return result.replace(/aā/g, "ā");
 }
-
   let corpus=[], bySurah=new Map(), surahs=[], current=1, selected=null, allIndex=[];
   function feature(text,key){const m=text.match(new RegExp("(?:^|\\|)"+key+":([^|]+)"));return m?m[1]:"";}
   function parseCorpus(text){
